@@ -6,13 +6,13 @@
 
 ---
 
-👉 **Start here** — User manual, installation instructions, and workflow examples: [rENM-Framework-User-Manual.pdf](https://github.com/rENM-Framework/rENM-documentation/blob/v0.1.0/rENM-Framework-User-Manual.pdf) (Framework v0.1.0).
+👉 **Start here** — User manual, installation instructions, and workflow examples: [rENM-Framework-User-Manual.pdf](https://github.com/rENM-Framework/rENM-documentation/blob/v0.2.0/rENM-Framework-User-Manual.pdf) (Framework v0.2.0).
 
 📚 **More information** — Technical reference manuals and project bibliography: [rENM-Framework/rENM-documentation](https://github.com/rENM-Framework/rENM-documentation).
 
 🧾 **Framework versions** — The rENM Framework is a set of independently versioned R packages. A given "Framework version" is a specific, tested combination of package versions. That combination is recorded in [FRAMEWORK-CHANGELOG.md](https://github.com/rENM-Framework/rENM-documentation/blob/main/FRAMEWORK-CHANGELOG.md), which maps each Framework version to its component package versions, DOIs, and any related publication.
 
-📦 **v0.1.0** is the version described in our bioRxiv preprint and currently under review at PLOS One. It is frozen and citable through the [rENM Framework Zenodo Community](https://zenodo.org/communities/renm-framework/records). Development has continued since that submission; the current state of `main` reflects ongoing work toward v0.2.0. See the [Framework changelog](https://github.com/rENM-Framework/rENM-documentation/blob/main/FRAMEWORK-CHANGELOG.md) for what has changed and why.
+📦 **v0.2.0** is the current Framework release. All seven packages are tagged `v0.2.0` and archived in the [rENM Framework Zenodo Community](https://zenodo.org/communities/renm-framework/records), each with its own DOI. **v0.1.0** is the version described in our bioRxiv preprint. It is frozen and remains citable. See the [Framework changelog](https://github.com/rENM-Framework/rENM-documentation/blob/main/FRAMEWORK-CHANGELOG.md) for what changed between them and why.
 
 ---
 
@@ -20,15 +20,15 @@
 
 **Retrospective ecological niche modeling (rENM)** integrates historical species occurrence records with historical environmental data to reconstruct and analyze the spatio-temporal dynamics of species' responses to changing environmental conditions. The **rENM framework** is a **modular suite of R packages** designed to support rENM analyses.
 
-By revealing long-term patterns, rENMs provide a powerful **observational lens** for addressing biological questions and assessing both the **current and future conservation status of species**. Rather than treating ecological niche models as static representations, the rENM framework uses **time-structured modeling** to reveal:
+By revealing long-term patterns, rENMs provide an **empirical basis** for addressing biological questions and assessing both the **current and future conservation status of species**. Rather than treating ecological niche models as static representations, the rENM framework uses **time-structured modeling** to reveal:
 
 - Long-term trends in climatic suitability for a species
 - Changes in the pace of these long-term trends
-- Changes in environmental structure across decades
+- Changes in the relative importance of environmental predictors across decades
 - Bioclimatic velocity and directional change in suitability
-- Hot spots of potential climate change vulnerability
+- Hot spots of accelerating suitability decline
 
-Although this analytical approach is broadly applicable across CONUS taxa, the current implementation of the rENM framework is designed to investigate **climate-driven dynamics in North American bird species**. The framework **spans 45 years (1980–2024)**, leveraging citizen science observations from the **Cornell Lab of Ornithology's eBird database** alongside environmental data derived from **NASA Earth system models**.
+Although this analytical approach is broadly applicable across CONUS taxa, the current implementation of the rENM framework is designed to investigate **climate-driven dynamics in North American bird species**. The framework **spans 45 years (1980–2024)**, leveraging citizen science observations from the **Cornell Lab of Ornithology's eBird database** alongside environmental data derived from **NASA's MERRA-2 reanalysis**.
 
 ---
 
@@ -57,7 +57,7 @@ library(rENM)
 rENM("CASP")
 ```
 
-At this stage of development, `rENM()` functions as an unsupervised controller for the scientific workflow. A single function call executes the entire pipeline in sequence — including data assembly, time-series construction, trend analysis, AI-assisted interpretation, and report generation — for the target species. The workflow overview below describes the purpose and operations of each stage in detail.
+At this stage of development, `rENM()` functions as an unsupervised controller for the scientific workflow. A single function call runs the entire pipeline for the target species, from data assembly and time-series construction through trend analysis, AI-assisted interpretation, and report generation. The workflow overview below describes the purpose and operations of each stage in detail.
 
 ---
 
@@ -76,38 +76,40 @@ The rENM framework's modules allow a user to do the following:
 
 ---
 
-## Example Reports
+## Example Outputs
 
-The rENM Framework includes an experimental AI-assisted module that leverages the interpretive capabilities of ChatGPT and Claude to generate preliminary ecological analyses for review and evaluation by domain experts. Continued refinement, validation, and expansion of these capabilities are an important area of ongoing development. The following are downloadable summary analyses for the three bird species included in the Framework's example dataset, generated with **Framework v0.1.0**.
+A complete pipeline run and the report generated from it, for Cassin's Sparrow (*Peucaea cassinii*), produced with **Framework v0.2.0**. The run covers nine five-year bins spanning 1980 to 2024 and took 19.5 minutes on an Apple Mac Studio. Its opening narrative was written by Claude through the `rENM.ai` package, which is an experimental module that uses a large language model to draft a preliminary interpretation for review by domain experts. Continued refinement and validation of that capability is an area of ongoing development.
 
-| rENM Framework Analysis Reports                                                                                                                          |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Cassin's Sparrow (*Peucaea cassinii*)](https://zenodo.org/records/20750861/files/rENM-Framework-v0.1.0-example-reports-CASP.zip?download=1)             |
-| [Greater Roadrunner (*Geococcyx californianus*)](https://zenodo.org/records/20750861/files/rENM-Framework-v0.1.0-example-reports-GRRO.zip?download=1)    |
-| [Brown-capped Rosy-Finch (*Leucosticte australis*)](https://zenodo.org/records/20750861/files/rENM-Framework-v0.1.0-example-reports-BCRF.zip?download=1) |
+| Download | Size | What it is |
+| --- | --- | --- |
+| [Final report](https://zenodo.org/records/24840958/files/CASP-Final-Report.pdf?download=1) | 17 MB | The assembled 15-page analysis report, readable on its own |
+| [Complete run](https://zenodo.org/records/24840958/files/rENM-Framework-v0.2.0-example-run-CASP.zip?download=1) | 136 MB | Every output the pipeline produced, 347 files, browsable locally once unzipped |
+| [README](https://zenodo.org/records/24840958/files/rENM-Framework-v0.2.0-example-run-CASP-README.md?download=1) | 3 KB | What the run contains and what the archive leaves out |
 
----
-
-## Example Runs
-
-The rENM Framework generates a collection of output products that can support further analysis, conservation status assessments, climate change impact projections, and conservation policy development. Continued refinement, validation, and expansion of these capabilities also remain important areas of ongoing development. The following are collections for the three bird species included in the Framework's example dataset, generated with **Framework v0.1.0**. Clicking the links below will download ZIP archives containing the complete output collections, which can then be browsed locally on your machine.
-
-| Species                                                                                                                                               | Banding Code | File Size | ChatGPT Compute Time | ChatGPT Cost | Claude Compute Time | Claude Cost |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------- | -------------------- | ------------ | -------------------- | ----------- |
-| [Cassin's Sparrow (*Peucaea cassinii*)](https://zenodo.org/records/20762105/files/rENM-Framework-v0.1.0-example-runs-CASP.zip?download=1)             | CASP         | 735.9 MB  | 19.7 mins             | $0.10        | 24.5 mins            | $2.29       |
-| [Greater Roadrunner (*Geococcyx californianus*)](https://zenodo.org/records/20762105/files/rENM-Framework-v0.1.0-example-runs-GRRO.zip?download=1)    | GRRO         | 978.5 MB  | 29.0 mins             | $0.38        | 27.9 mins            | $1.88       |
-| [Brown-capped Rosy-Finch (*Leucosticte australis*)](https://zenodo.org/records/20762105/files/rENM-Framework-v0.1.0-example-runs-BCRF.zip?download=1) | BCRF         | 292.7 MB  | 16.9 mins             | $0.25        | 17.8 mins            | $1.65       |
+These are archived at [10.5281/zenodo.24840958](https://doi.org/10.5281/zenodo.24840958). Example outputs from earlier releases, including the three-species collections produced with v0.1.0, remain available through the [rENM Framework Zenodo Community](https://zenodo.org/communities/renm-framework/records).
 
 ---
 
 ## Package Installation
 
-Two ways to install, depending on what you want.
+Three ways to install, depending on what you want.
 
-**To reproduce the results in the bioRxiv preprint / PLOS One submission**, install the exact versions described there (Framework v0.1.0):
+**To install the current release** (Framework v0.2.0):
 
 ```r
 # install.packages("remotes")
+remotes::install_github("rENM-Framework/rENM.core@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.data@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.model@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.analysis@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.ai@v0.2.0")
+remotes::install_github("rENM-Framework/rENM.reports@v0.2.0")
+remotes::install_github("rENM-Framework/rENM@v0.2.0")
+```
+
+**To reproduce the results in the bioRxiv preprint**, install the versions described there (Framework v0.1.0):
+
+```r
 remotes::install_github("rENM-Framework/rENM.core@v0.1.0")
 remotes::install_github("rENM-Framework/rENM.data@v0.1.0")
 remotes::install_github("rENM-Framework/rENM.model@v0.1.0")
@@ -119,7 +121,7 @@ remotes::install_github("rENM-Framework/rENM@v0.1.0")
 
 Substitute the tag for any other Framework version listed in [FRAMEWORK-CHANGELOG.md](https://github.com/rENM-Framework/rENM-documentation/blob/main/FRAMEWORK-CHANGELOG.md); each package's tag there may differ from the Framework version number, since packages advance independently.
 
-**To use current development** (post-v0.1.0 fixes and improvements, not yet part of a tagged Framework release), install from `main`:
+**To use current development**, install from `main`:
 
 ```r
 remotes::install_github("rENM-Framework/rENM.core")
@@ -131,7 +133,7 @@ remotes::install_github("rENM-Framework/rENM.reports")
 remotes::install_github("rENM-Framework/rENM")
 ```
 
-`main` is where corrections and improvements land as they're made. It will not always match the behavior described in a specific paper. If your work depends on matching a publication exactly, use the pinned install above.
+`main` is where corrections and improvements land between releases. It will not always match the behavior described in a specific paper. If your work depends on matching a publication exactly, use one of the pinned installs above.
 
 ---
 
@@ -143,13 +145,13 @@ All framework deliverables are registered through the [rENM Framework Zenodo Com
 
 ## Research Status Disclaimer
 
-The rENM Framework is an experimental research platform currently under active development. We are releasing the software, workflows, and analytical methods to encourage exploration, evaluation, replication, and further refinement by the broader community. While the framework has produced promising results in our own studies — including potentially important new insights into the climatic ecology and natural history of Cassin's Sparrow — these approaches should be regarded as exploratory and investigational rather than fully validated operational methods. We hope others will test the framework, evaluate its strengths and limitations, and contribute to the continued advancement of climate-informed ecological modeling and conservation analysis.
+The rENM Framework is an experimental research platform currently under active development. We are releasing the software, workflows, and analytical methods to encourage exploration, evaluation, replication, and further refinement by the broader community. While the framework has produced promising results in our own studies of Cassin's Sparrow and other North American bird species, these approaches should be regarded as exploratory and investigational rather than fully validated operational methods. We hope others will test the framework, evaluate its strengths and limitations, and contribute to the continued advancement of climate-informed ecological modeling and conservation analysis.
 
 ---
 
 ## Related Publications
 
-Schnase, John L., Mark L. Carroll, Paul M. Montesano, and Virginia A. Seamster. "The rENM Framework: A Modular System for Reconstructing and Analyzing Long-Term Ecological Niche Dynamics." Preprint, bioRxiv, August 7, 2026. <https://doi.org/10.64898/2026.08.06.741224>. Submitted to PLOS One; review in progress.
+Schnase, John L., Mark L. Carroll, Paul M. Montesano, and Virginia A. Seamster. "The rENM Framework: A Modular System for Reconstructing and Analyzing Long-Term Ecological Niche Dynamics." Preprint, bioRxiv, August 7, 2026. <https://doi.org/10.64898/2026.08.06.741224>.
 
 Schnase, J. L., M. L. Carroll, P. M. Montesano, and V. A. Seamster. 2026. Shifts in seasonal climatic suitability for Cassin's Sparrow (*Peucaea cassinii*) over four decades. The Southwestern Naturalist, 70(1):1-17. <https://doi.org/10.1894/0038-4909-70.1.7>
 
